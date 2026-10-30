@@ -1,10 +1,35 @@
 # Sistema de Gestión de Aeropuertos
 
-Sistema de gestión de aeropuertos desarrollado en C# con ASP.NET Web Forms y SQL Server.
+Aplicación web desarrollada en C# con ASP.NET Web Forms y SQL Server como proyecto académico.
 
-## Descripción
+El sistema permite consultar información de vuelos y gestionar aeropuertos, ciudades, clientes y venta de pasajes, incorporando validaciones de datos y consultas para facilitar la administración de la información.
 
-El proyecto consiste en una aplicación web para la gestión de información aeroportuaria, que permite consultar vuelos y administrar los datos relacionados con aeropuertos, ciudades, clientes y pasajes.
+## Funcionalidades
+
+### Consulta de información
+
+- Consulta de vuelos de partida y llegada.
+- Búsqueda de información según el aeropuerto seleccionado.
+
+### Gestión de aeropuertos y ciudades
+
+- Registro, consulta, modificación y eliminación de aeropuertos.
+- Registro, consulta, modificación y eliminación de ciudades.
+- Validación de los datos ingresados.
+
+### Gestión de clientes y pasajes
+
+- Registro, consulta, modificación y eliminación de clientes.
+- Venta de pasajes asociados a clientes y vuelos.
+- Validación de los datos al registrar una venta.
+- Control para evitar registrar más de un pasaje para el mismo cliente y vuelo.
+- Consulta del historial de compras de pasajes.
+
+### Acceso al sistema
+
+- Inicio de sesión para clientes.
+- Inicio de sesión para empleados.
+- Acceso a las funcionalidades de gestión desde el área de empleados.
 
 ## Tecnologías utilizadas
 
@@ -12,22 +37,38 @@ El proyecto consiste en una aplicación web para la gestión de información aer
 - **Plataforma web:** ASP.NET Web Forms
 - **Base de datos:** SQL Server
 - **Acceso a datos:** ADO.NET
-- **Arquitectura:** Separación en capas
+- **Entorno de desarrollo:** Visual Studio
+- **Arquitectura:** Arquitectura en capas
 
-## Arquitectura del sistema
+## Estructura del proyecto
 
-La solución está organizada en las siguientes capas:
+La solución se organiza en distintas capas para separar las responsabilidades principales:
 
-- **Sitio:** interfaz web y páginas de la aplicación.
-- **Negocio:** lógica de negocio y validaciones.
-- **Datos:** acceso a la base de datos.
-- **Modelo:** clases que representan las entidades del sistema.
+- `Datos/`: acceso a la base de datos y ejecución de consultas.
+- `Modelo/`: representación de las entidades del sistema.
+- `Negocio/`: lógica de negocio y validaciones.
+- `Sitio/`: páginas web, interfaces y lógica de interacción.
+- `Documentacion/`: diagramas y documentación del proyecto.
+- `Gestion-Aeropuerto-BD.sql`: script de creación de la base de datos.
+- `SitioWebGAeropuertos.sln`: solución de Visual Studio.
 
-### Diagrama de arquitectura en capas
+## Ejecución del proyecto
 
-![Arquitectura en capas](Documentacion/Arquitectura-En-Capas.jpg)
+1. Descargar el repositorio.
+2. Abrir `SitioWebGAeropuertos.sln` con Visual Studio.
+3. Ejecutar el script `Gestion-Aeropuerto-BD.sql` en SQL Server para crear la base de datos.
+4. Verificar y ajustar la cadena de conexión según la configuración local.
+5. Ejecutar el sitio web desde Visual Studio.
 
-## Diseño de la base de datos
+## Estado del proyecto
+
+Proyecto académico finalizado en su versión actual.
+
+## Diagramas
+
+### Arquitectura en capas
+
+![Diagrama de arquitectura en capas](Documentacion/Arquitectura-En-Capas.jpg)
 
 ### Diagrama entidad-relación (DER)
 
@@ -35,22 +76,12 @@ La solución está organizada en las siguientes capas:
 
 ### Modelo conceptual
 
-![Modelo conceptual](Documentacion/Modelo-Conceptual.PNG)
-
-## Estructura del repositorio
-
-- `Datos/`: acceso a datos.
-- `Modelo/`: entidades del sistema.
-- `Negocio/`: lógica de negocio.
-- `Sitio/`: aplicación web.
-- `Documentacion/`: diagramas del proyecto.
-- `Gestion-Aeropuerto-BD.sql`: script SQL de la base de datos.
-- `SitioWebGAeropuertos.sln`: solución de Visual Studio.
-
-## Base de datos
-
-El repositorio incluye el script SQL para crear la base de datos y sus objetos. Para ejecutar el sistema localmente, es necesario contar con SQL Server y configurar la conexión según el entorno.
+![Diagrama del modelo conceptual](Documentacion/Modelo-Conceptual.PNG)
 
 ## Autor
 
-Mauricio Rodríguez
+**Mauricio Rodriguez**
+
+GitHub: [@MauriRodMal](https://github.com/MauriRodMal)
+
+Repositorio: [Sistema-Gestion-Aeropuertos](https://github.com/MauriRodMal/Sistema-Gestion-Aeropuertos)

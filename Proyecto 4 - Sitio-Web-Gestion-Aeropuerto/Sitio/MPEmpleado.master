@@ -1,0 +1,360 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MPEmpleado.master.cs" Inherits="MPEmpleado" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel de empleados | Gestión de Aeropuertos</title>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f1f5f9;
+            color: #1e293b;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* ENCABEZADO */
+
+        .topbar {
+            background: #102a43;
+            color: white;
+            padding: 16px 5%;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.12);
+        }
+
+        .topbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .brand-title {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand-subtitle {
+            margin-top: 5px;
+            color: #bfdbfe;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 16px;
+        }
+
+        .user-name {
+            color: #e2e8f0;
+            font-size: 13px;
+            text-align: right;
+        }
+
+        .logout-button {
+            padding: 10px 15px;
+            border: 1px solid #64748b;
+            border-radius: 7px;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .logout-button:hover {
+            background: #334e68;
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+
+        .nav-bar {
+            position: relative;
+            z-index: 10;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+            padding: 0 5%;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        .employee-menu {
+            width: auto !important;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .employee-menu td {
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap;
+        }
+
+        .employee-menu a,
+        .employee-menu a:link,
+        .employee-menu a:visited {
+            display: block !important;
+            padding: 17px 16px !important;
+            border-bottom: 3px solid transparent !important;
+            background: transparent !important;
+            color: #334155 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .employee-menu a:hover,
+        .employee-menu a:focus {
+            border-bottom-color: #2563eb !important;
+            background: #eff6ff !important;
+            color: #1d4ed8 !important;
+            outline: none;
+        }
+
+        /* PANEL DE BIENVENIDA */
+
+        .welcome-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding: 30px 34px;
+            overflow: hidden;
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .welcome-text h1 {
+            margin: 0 0 12px;
+            color: #102a43;
+            font-size: 27px;
+        }
+
+        .welcome-text p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .welcome-image {
+            display: block;
+            width: 230px;
+            max-width: 35%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* CONTENIDO */
+
+        .page-content {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 45vh;
+            margin: 0 auto;
+            padding: 30px 5%;
+        }
+
+        .footer {
+            padding: 22px 15px;
+            color: #64748b;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* DISEÑO RESPONSIVE */
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 16px 5%;
+            }
+
+            .topbar-content {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .brand-title {
+                font-size: 18px;
+            }
+
+            .user-area {
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .user-name {
+                text-align: left;
+                overflow-wrap: anywhere;
+            }
+
+            .nav-bar {
+                padding: 0 3%;
+            }
+
+            .employee-menu a,
+            .employee-menu a:link,
+            .employee-menu a:visited {
+                padding: 15px 12px !important;
+                font-size: 13px !important;
+            }
+
+            .welcome-panel {
+                padding: 24px 20px;
+            }
+
+            .welcome-text h1 {
+                font-size: 22px;
+            }
+
+            .welcome-image {
+                display: none;
+            }
+
+            .page-content {
+                padding: 22px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <header class="topbar">
+            <div class="topbar-content">
+
+                <div class="brand">
+                    <asp:Image ID="Image1" runat="server"
+                        ImageUrl="~/Img/plane-tail_9246421.png"
+                        AlternateText="Avión" />
+
+                    <div>
+                        <div class="brand-title">Gestión de Aeropuertos</div>
+                        <div class="brand-subtitle">Panel de administración</div>
+                    </div>
+                </div>
+
+                <div class="user-area">
+                    <asp:Label ID="LblEmpLog" runat="server"
+                        CssClass="user-name" />
+
+                    <asp:Button ID="btnSalir" runat="server"
+                        Text="Cerrar sesión"
+                        CssClass="logout-button"
+                        OnClick="btnSalir_Click" />
+                </div>
+
+            </div>
+        </header>
+
+        <nav class="nav-bar" aria-label="Navegación de empleados">
+            <div class="nav-content">
+
+                <asp:Menu ID="Menu1" runat="server"
+                    CssClass="employee-menu"
+                    Orientation="Horizontal"
+                    StaticDisplayLevels="1"
+                    DynamicHorizontalOffset="0"
+                    StaticSubMenuIndent="0px"
+                    IncludeStyleBlock="false"
+                    RenderingMode="Table">
+
+                    <Items>
+                        <asp:MenuItem NavigateUrl="~/Principal.aspx"
+                            Text="Principal" Value="Principal" />
+
+                        <asp:MenuItem NavigateUrl="~/Clientes.aspx"
+                            Text="Clientes" Value="Clientes" />
+
+                        <asp:MenuItem NavigateUrl="~/Ciudades.aspx"
+                            Text="Ciudades" Value="Ciudades" />
+
+                        <asp:MenuItem NavigateUrl="~/Aeropuerto.aspx"
+                            Text="Aeropuertos" Value="Aeropuertos" />
+
+                        <asp:MenuItem NavigateUrl="~/Vuelos.aspx"
+                            Text="Vuelos" Value="Vuelos" />
+
+                        <asp:MenuItem NavigateUrl="~/VentaPasajes.aspx"
+                            Text="Pasajes" Value="Pasajes" />
+                    </Items>
+                </asp:Menu>
+
+            </div>
+        </nav>
+
+        <main class="page-content">
+
+            <section class="welcome-panel">
+                <div class="welcome-text">
+                    <h1>Centro de control para empleados</h1>
+                    <p>
+                        Seleccioná una opción del menú para continuar
+                        con las tareas de gestión del sistema.
+                    </p>
+                </div>
+
+                <asp:Image ID="Image3" runat="server"
+                    CssClass="welcome-image"
+                    ImageUrl="~/Img/avion 2.png"
+                    AlternateText="Avión" />
+            </section>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+
+        </main>
+
+        <footer class="footer">
+            Sistema de Gestión de Aeropuertos
+        </footer>
+
+    </form>
+</body>
+</html>

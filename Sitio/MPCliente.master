@@ -1,0 +1,189 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MPCliente.master.cs" Inherits="MPCliente" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Servicios para clientes | Gestión de Aeropuertos</title>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f1f5f9;
+            color: #1e293b;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .topbar {
+            background: #102a43;
+            color: white;
+            padding: 18px 5%;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.12);
+        }
+
+        .topbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+        }
+
+        .brand img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .brand-title {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .brand-subtitle {
+            margin-top: 5px;
+            color: #bfdbfe;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 18px;
+        }
+
+        .user-name {
+            color: #e2e8f0;
+            font-size: 13px;
+            text-align: right;
+        }
+
+        .logout-button {
+            padding: 10px 15px;
+            border: 1px solid #64748b;
+            border-radius: 7px;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .logout-button:hover {
+            background: #334e68;
+        }
+
+        .page-content {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 65vh;
+            margin: 0 auto;
+            padding: 32px 5%;
+        }
+
+        .footer {
+            padding: 22px 15px;
+            color: #64748b;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 16px 5%;
+            }
+
+            .topbar-content {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .brand-title {
+                font-size: 18px;
+            }
+
+            .user-area {
+                width: 100%;
+                justify-content: space-between;
+                gap: 12px;
+            }
+
+            .user-name {
+                text-align: left;
+                overflow-wrap: anywhere;
+            }
+
+            .page-content {
+                padding: 24px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <header class="topbar">
+            <div class="topbar-content">
+
+                <div class="brand">
+                    <asp:Image ID="Image1" runat="server"
+                        ImageUrl="~/Img/usuario.png"
+                        AlternateText="Usuario" />
+
+                    <div>
+                        <div class="brand-title">Gestión de Aeropuertos</div>
+                        <div class="brand-subtitle">Servicios para clientes</div>
+                    </div>
+                </div>
+
+                <div class="user-area">
+                    <asp:Label ID="LblCliLog" runat="server"
+                        CssClass="user-name" />
+
+                    <asp:Button ID="btnSalir" runat="server"
+                        Text="Cerrar sesión"
+                        CssClass="logout-button"
+                        OnClick="btnSalir_Click" />
+                </div>
+
+            </div>
+        </header>
+
+        <main class="page-content">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="footer">
+            Sistema de Gestión de Aeropuertos
+        </footer>
+
+    </form>
+</body>
+</html>

@@ -26,8 +26,7 @@ public partial class Ciudades : System.Web.UI.Page
             if (!System.Text.RegularExpressions.Regex.IsMatch(codigo, @"^[a-zA-Z]{6}$"))
                 throw new Exception("El código de la ciudad debe contener exactamente 6 letras.");
 
-            Modelo.Ciudades objCiu =
-                NegocioCiudades.BuscarCiudad(codigo);
+            Modelo.Ciudades objCiu = NegocioCiudades.BuscarCiudad(codigo);
 
             if (objCiu != null)
             {
@@ -44,8 +43,7 @@ public partial class Ciudades : System.Web.UI.Page
                 Session["Ciudad"] = null;
 
                 LblError.ForeColor = Color.Blue;
-                LblError.Text =
-                    "No existe una ciudad con el código ingresado. Podés agregarla.";
+                LblError.Text = "No existe una ciudad con el código ingresado. Podés agregarla.";
 
                 ActivoBoton(true);
             }
@@ -65,14 +63,12 @@ public partial class Ciudades : System.Web.UI.Page
             string nombreCiu = txtNombre.Text.Trim();
             string paisCiu = txtPais.Text.Trim();
 
-            Modelo.Ciudades objCiu =
-                new Modelo.Ciudades(codigoCiu, nombreCiu, paisCiu);
+            Modelo.Ciudades objCiu = new Modelo.Ciudades(codigoCiu, nombreCiu, paisCiu);
 
             NegocioCiudades.AgregarCiudad(objCiu);
 
             LblError.ForeColor = Color.Green;
-            LblError.Text =
-                "Se agregó la ciudad " + nombreCiu + " correctamente.";
+            LblError.Text = "Se agregó la ciudad " + nombreCiu + " correctamente.";
 
             LimpiarForm();
         }
@@ -87,12 +83,10 @@ public partial class Ciudades : System.Web.UI.Page
     {
         try
         {
-            Modelo.Ciudades objCiu =
-                Session["Ciudad"] as Modelo.Ciudades;
+            Modelo.Ciudades objCiu = Session["Ciudad"] as Modelo.Ciudades;
 
             if (objCiu == null)
-                throw new Exception(
-                    "Debe buscar una ciudad antes de modificarla.");
+                throw new Exception("Debe buscar una ciudad antes de modificarla.");
 
             objCiu.Nombre = txtNombre.Text.Trim();
             objCiu.Pais = txtPais.Text.Trim();
@@ -100,8 +94,7 @@ public partial class Ciudades : System.Web.UI.Page
             NegocioCiudades.ModificarCiudad(objCiu);
 
             LblError.ForeColor = Color.Green;
-            LblError.Text =
-                "Se modificó con éxito la ciudad " + objCiu.Nombre + ".";
+            LblError.Text = "Se modificó con éxito la ciudad " + objCiu.Nombre + ".";
 
             LimpiarForm();
         }
@@ -116,18 +109,15 @@ public partial class Ciudades : System.Web.UI.Page
     {
         try
         {
-            Modelo.Ciudades objCiu =
-                Session["Ciudad"] as Modelo.Ciudades;
+            Modelo.Ciudades objCiu = Session["Ciudad"] as Modelo.Ciudades;
 
             if (objCiu == null)
-                throw new Exception(
-                    "Debe buscar una ciudad antes de eliminarla.");
+                throw new Exception("Debe buscar una ciudad antes de eliminarla.");
 
             NegocioCiudades.EliminarCiudad(objCiu);
 
             LblError.ForeColor = Color.Green;
-            LblError.Text =
-                "Se eliminó con éxito la ciudad: " + objCiu.Nombre + ".";
+            LblError.Text = "Se eliminó con éxito la ciudad: " + objCiu.Nombre + ".";
 
             LimpiarForm();
         }

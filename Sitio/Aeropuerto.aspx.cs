@@ -76,21 +76,12 @@ public partial class Aeropuerto : System.Web.UI.Page
             if (objCiu == null)
                 throw new Exception("Debe buscar una ciudad válida.");
 
-            Modelo.Aeropuertos objAero =
-                new Modelo.Aeropuertos(
-                    Codigo,
-                    Nombre,
-                    Direccion,
-                    ImpPartida,
-                    ImpLlegada,
-                    objCiu
-                );
+            Modelo.Aeropuertos objAero = new Modelo.Aeropuertos(Codigo, Nombre, Direccion, ImpPartida, ImpLlegada, objCiu);
 
             NegocioAeropuertos.AgregarAeropuerto(objAero);
 
             LblError.ForeColor = Color.Green;
-            LblError.Text =
-                "Se agregó el aeropuerto " + objAero.Nombre + " correctamente.";
+            LblError.Text = "Se agregó el aeropuerto " + objAero.Nombre + " correctamente.";
 
             LimpiarForm();
         }
@@ -105,14 +96,12 @@ public partial class Aeropuerto : System.Web.UI.Page
     {
         try
         {
-            Modelo.Aeropuertos objAero =
-                Session["Aeropuerto"] as Modelo.Aeropuertos;
+            Modelo.Aeropuertos objAero = Session["Aeropuerto"] as Modelo.Aeropuertos;
 
             if (objAero == null)
                 throw new Exception("Debe buscar un aeropuerto antes de modificarlo.");
 
-            Modelo.Ciudades objCiu =
-                Session["AeroCiudad"] as Modelo.Ciudades;
+            Modelo.Ciudades objCiu = Session["AeroCiudad"] as Modelo.Ciudades;
 
             if (objCiu == null)
                 throw new Exception("Debe buscar una ciudad válida.");
@@ -122,25 +111,20 @@ public partial class Aeropuerto : System.Web.UI.Page
                 lblCiudad.Text = "";
                 Session["AeroCiudad"] = null;
 
-                throw new Exception(
-                    "El código de la ciudad cambió. Debe buscar la ciudad nuevamente."
-                );
+                throw new Exception("El código de la ciudad cambió. Debe buscar la ciudad nuevamente.");
             }
 
             objAero.Codigo = txtCodigo.Text.Trim();
             objAero.Nombre = txtNombre.Text.Trim();
             objAero.Direccion = txtDir.Text.Trim();
-            objAero.ImpPartida =
-                Convert.ToDouble(txtImpPar.Text.Trim());
-            objAero.ImpLlegada =
-                Convert.ToDouble(txtImpLl.Text.Trim());
+            objAero.ImpPartida = Convert.ToDouble(txtImpPar.Text.Trim());
+            objAero.ImpLlegada = Convert.ToDouble(txtImpLl.Text.Trim());
             objAero.Ciudad = objCiu;
 
             NegocioAeropuertos.ModificarAeropuerto(objAero);
 
             LblError.ForeColor = Color.Green;
-            LblError.Text =
-                "Se modificó el aeropuerto " + objAero.Nombre + " correctamente.";
+            LblError.Text = "Se modificó el aeropuerto " + objAero.Nombre + " correctamente.";
 
             LimpiarForm();
         }
@@ -155,8 +139,7 @@ public partial class Aeropuerto : System.Web.UI.Page
     {
         try
         {
-            Modelo.Aeropuertos objAero =
-                Session["Aeropuerto"] as Modelo.Aeropuertos;
+            Modelo.Aeropuertos objAero = Session["Aeropuerto"] as Modelo.Aeropuertos;
 
             if (objAero == null)
                 throw new Exception("Debe buscar un aeropuerto antes de eliminarlo.");
@@ -164,8 +147,7 @@ public partial class Aeropuerto : System.Web.UI.Page
             NegocioAeropuertos.EliminarAeropuerto(objAero);
 
             LblError.ForeColor = Color.Green;
-            LblError.Text =
-                "Se eliminó el aeropuerto " + objAero.Nombre + " correctamente.";
+            LblError.Text = "Se eliminó el aeropuerto " + objAero.Nombre + " correctamente.";
 
             LimpiarForm();
         }
@@ -190,8 +172,7 @@ public partial class Aeropuerto : System.Web.UI.Page
             if (codigo == "")
                 throw new Exception("El código de la ciudad no puede estar vacío.");
 
-            Modelo.Ciudades objCiu =
-                NegocioCiudades.BuscarCiudad(codigo);
+            Modelo.Ciudades objCiu = NegocioCiudades.BuscarCiudad(codigo);
 
             if (objCiu != null)
             {
@@ -207,8 +188,7 @@ public partial class Aeropuerto : System.Web.UI.Page
                 lblCiudad.Text = "";
 
                 LblError.ForeColor = Color.Blue;
-                LblError.Text =
-                    "No existe una ciudad con el código ingresado.";
+                LblError.Text = "No existe una ciudad con el código ingresado.";
             }
         }
         catch (Exception ex)

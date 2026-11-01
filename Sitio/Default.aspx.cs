@@ -34,8 +34,7 @@ public partial class _Default : System.Web.UI.Page
     {
         try
         {
-            List<Aeropuertos> colAero =
-                NegocioAeropuertos.ListadoAeropuertos();
+            List<Aeropuertos> colAero = NegocioAeropuertos.ListadoAeropuertos();
 
             Session["Aero"] = colAero;
 
@@ -45,10 +44,7 @@ public partial class _Default : System.Web.UI.Page
                 ddlAeropuerto.DataValueField = "Codigo";
                 ddlAeropuerto.DataBind();
 
-                ddlAeropuerto.Items.Insert(
-                    0,
-                    new ListItem("Seleccioná un aeropuerto", "")
-                );
+                ddlAeropuerto.Items.Insert(0, new ListItem("Seleccioná un aeropuerto", ""));
             }
             else
             {
@@ -65,8 +61,7 @@ public partial class _Default : System.Web.UI.Page
         }
     }
 
-    protected void ddlAeropuerto_SelectedIndexChanged(
-        object sender, EventArgs e)
+    protected void ddlAeropuerto_SelectedIndexChanged(object sender, EventArgs e)
     {
         try
         {
@@ -79,14 +74,12 @@ public partial class _Default : System.Web.UI.Page
             if (String.IsNullOrEmpty(ddlAeropuerto.SelectedValue))
             {
                 lblError.ForeColor = Color.Blue;
-                lblError.Text =
-                    "Seleccioná un aeropuerto para consultar sus vuelos.";
+                lblError.Text = "Seleccioná un aeropuerto para consultar sus vuelos.";
 
                 return;
             }
 
-            List<Aeropuertos> colAero =
-                (List<Aeropuertos>)Session["Aero"];
+            List<Aeropuertos> colAero = (List<Aeropuertos>)Session["Aero"];
 
             string codAero = ddlAeropuerto.SelectedValue;
             Aeropuertos aeroSeleccionado = null;
@@ -103,20 +96,17 @@ public partial class _Default : System.Web.UI.Page
             if (aeroSeleccionado == null)
             {
                 lblError.ForeColor = Color.Red;
-                lblError.Text =
-                    "No se encontró el aeropuerto seleccionado.";
+                lblError.Text = "No se encontró el aeropuerto seleccionado.";
 
                 return;
             }
 
-            List<Vuelos> colVuelPar =
-                NegocioVuelos.ListadoPartida(aeroSeleccionado);
+            List<Vuelos> colVuelPar = NegocioVuelos.ListadoPartida(aeroSeleccionado);
 
             gvPartidas.DataSource = colVuelPar;
             gvPartidas.DataBind();
 
-            List<Vuelos> colVuelLle =
-                NegocioVuelos.ListadoArribos(aeroSeleccionado);
+            List<Vuelos> colVuelLle = NegocioVuelos.ListadoArribos(aeroSeleccionado);
 
             gvArribos.DataSource = colVuelLle;
             gvArribos.DataBind();

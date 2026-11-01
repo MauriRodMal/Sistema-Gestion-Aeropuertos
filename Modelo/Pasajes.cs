@@ -36,9 +36,7 @@ namespace Modelo
         public DateTime Fecha
         {
             get { return fecha; }
-            set {
-                     
-                fecha = value; }
+            set { fecha = value; }
         }
 
         public Clientes Clientes

@@ -28,8 +28,7 @@ public partial class LogeoEmpleado : System.Web.UI.Page
             if (string.IsNullOrEmpty(contraseña))
                 throw new Exception("La contraseña es obligatoria.");
 
-            Modelo.Empleados objEmp =
-                NegocioEmpleados.BuscarEmpleado(usuario, contraseña);
+            Modelo.Empleados objEmp = NegocioEmpleados.BuscarEmpleado(usuario, contraseña);
 
             if (objEmp == null)
                 throw new Exception("El usuario o la contraseña son incorrectos.");

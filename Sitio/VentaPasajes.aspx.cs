@@ -19,14 +19,12 @@ public partial class VentaPasajes : System.Web.UI.Page
     {
         try
         {
-            Modelo.Vuelos oVuelo =
-                Session["Vuelo"] as Modelo.Vuelos;
+            Modelo.Vuelos oVuelo = Session["Vuelo"] as Modelo.Vuelos;
 
             if (oVuelo == null)
                 throw new Exception("Debe buscar un vuelo.");
 
-            Modelo.Clientes oCli =
-                Session["Cliente"] as Modelo.Clientes;
+            Modelo.Clientes oCli = Session["Cliente"] as Modelo.Clientes;
 
             if (oCli == null)
                 throw new Exception("Debe buscar un cliente.");
@@ -34,8 +32,7 @@ public partial class VentaPasajes : System.Web.UI.Page
             DateTime fecha = DateTime.Now;
             double precio = oVuelo.CalPrecioBoleto();
 
-            Modelo.Pasajes oPas =
-                new Modelo.Pasajes(0, precio, fecha, oCli, oVuelo);
+            Modelo.Pasajes oPas = new Modelo.Pasajes(0, precio, fecha, oCli, oVuelo);
 
             NegocioPasajes.AgregarVentaPasaje(oPas);
 
@@ -63,11 +60,9 @@ public partial class VentaPasajes : System.Web.UI.Page
             string codigo = txtVuelo.Text.Trim();
 
             if (codigo == "")
-                throw new Exception(
-                    "El código del vuelo no puede estar vacío.");
+                throw new Exception("El código del vuelo no puede estar vacío.");
 
-            Modelo.Vuelos objVuelo =
-                NegocioVuelos.BuscarVuelo(codigo);
+            Modelo.Vuelos objVuelo = NegocioVuelos.BuscarVuelo(codigo);
 
             if (objVuelo != null)
             {
@@ -94,8 +89,7 @@ public partial class VentaPasajes : System.Web.UI.Page
                 LblVuelo.Text = "";
 
                 LblError.ForeColor = Color.Blue;
-                LblError.Text =
-                    "No existe un vuelo con el código ingresado.";
+                LblError.Text = "No existe un vuelo con el código ingresado.";
 
                 ActualizarBotonAgregar();
             }
@@ -114,11 +108,9 @@ public partial class VentaPasajes : System.Web.UI.Page
             string codigo = txtCliente.Text.Trim();
 
             if (codigo == "")
-                throw new Exception(
-                    "El número de pasaporte del cliente no puede estar vacío.");
+                throw new Exception("El número de pasaporte del cliente no puede estar vacío.");
 
-            Modelo.Clientes objCli =
-                NegocioClientes.BuscarCliente(codigo);
+            Modelo.Clientes objCli = NegocioClientes.BuscarCliente(codigo);
 
             if (objCli != null)
             {
@@ -140,8 +132,7 @@ public partial class VentaPasajes : System.Web.UI.Page
                 LblCliente.Text = "";
 
                 LblError.ForeColor = Color.Blue;
-                LblError.Text =
-                    "No existe un cliente con el pasaporte ingresado.";
+                LblError.Text = "No existe un cliente con el pasaporte ingresado.";
 
                 ActualizarBotonAgregar();
             }

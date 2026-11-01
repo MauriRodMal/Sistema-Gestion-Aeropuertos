@@ -11,10 +11,7 @@ public partial class LogeoCliente : System.Web.UI.Page
     {
         try
         {
-            Modelo.Clientes objCli = NegocioClientes.LogueoCliente(
-                TxtPasaporte.Text.Trim(),
-                TxtContraseña.Text.Trim()
-            );
+            Modelo.Clientes objCli = NegocioClientes.LogueoCliente(TxtPasaporte.Text.Trim(), TxtContraseña.Text.Trim());
 
             Session["UsuCliente"] = objCli;
             Response.Redirect("HistorialCompras.aspx");

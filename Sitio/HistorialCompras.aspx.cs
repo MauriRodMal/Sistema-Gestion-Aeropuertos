@@ -15,11 +15,9 @@ public partial class HistorialCompras : System.Web.UI.Page
         {
             try
             {
-                Modelo.Clientes objCli =
-                    (Modelo.Clientes)Session["UsuCliente"];
+                Modelo.Clientes objCli = (Modelo.Clientes)Session["UsuCliente"];
 
-                List<Modelo.Pasajes> vPas =
-                    Negocio.NegocioPasajes.ListadoHistoricoCompras(objCli);
+                List<Modelo.Pasajes> vPas = Negocio.NegocioPasajes.ListadoHistoricoCompras(objCli);
 
                 if (vPas == null)
                     vPas = new List<Modelo.Pasajes>();
@@ -47,12 +45,9 @@ public partial class HistorialCompras : System.Web.UI.Page
     {
         try
         {
-            List<Modelo.Pasajes> oPas =
-                Session["Info"] as List<Modelo.Pasajes>;
+            List<Modelo.Pasajes> oPas = Session["Info"] as List<Modelo.Pasajes>;
 
-            if (oPas == null ||
-                gvHCompras.SelectedIndex < 0 ||
-                gvHCompras.SelectedIndex >= oPas.Count)
+            if (oPas == null || gvHCompras.SelectedIndex < 0 || gvHCompras.SelectedIndex >= oPas.Count)
             {
                 LblError.ForeColor = Color.Red;
                 LblError.Text = "No se pudo recuperar la compra seleccionada.";
@@ -61,8 +56,7 @@ public partial class HistorialCompras : System.Web.UI.Page
 
             Modelo.Pasajes InfoPas = oPas[gvHCompras.SelectedIndex];
 
-            gvHComInfAd.DataSource =
-                new List<Modelo.Pasajes> { InfoPas };
+            gvHComInfAd.DataSource = new List<Modelo.Pasajes> { InfoPas };
 
             gvHComInfAd.DataBind();
         }
